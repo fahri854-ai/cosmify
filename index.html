@@ -1,0 +1,925 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Science | Premium International Science Magazine</title>
+    <meta name="description" content="Axiom Science delivers breaking scientific news, trending discoveries, and in-depth articles on astronomy, physics, biology, and technology.">
+    <link rel="canonical" href="https://axiomscience.com">
+    <meta property="og:title" content="Axiom Science">
+    <meta property="og:description" content="Breaking scientific news and discoveries.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Axiom Science",
+      "url": "https://axiomscience.com",
+      "logo": "https://axiomscience.com/logo.svg"
+    }
+    </script>
+
+    <style>
+        :root {
+            /* Light Theme */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent-primary: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Merriweather', serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #020617;
+            --bg-secondary: #0f172a;
+            --bg-tertiary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --accent-primary: #3b82f6;
+            --accent-hover: #60a5fa;
+            --border-color: #334155;
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        button, input { font-family: inherit; }
+        button { cursor: pointer; border: none; background: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; margin-bottom: 0.5em; }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Layout */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+        .grid { display: grid; gap: 2rem; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .mt-8 { margin-top: 2rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        
+        /* Navigation (Glassmorphism) */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; }
+        .logo svg { width: 32px; height: 32px; fill: var(--accent-primary); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--accent-primary); }
+        .nav-tools { display: flex; align-items: center; gap: 1rem; }
+        .icon-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        .icon-btn:hover { background: var(--accent-primary); color: white; transform: scale(1.05); }
+        .lang-switch {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            display: none;
+        }
+        .search-container.active { display: block; }
+        .search-input {
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            width: 300px;
+            outline: none;
+        }
+        .search-results {
+            position: absolute;
+            top: 110%; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1001;
+            display: none;
+        }
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .search-result-item:hover { background: var(--bg-tertiary); }
+
+        /* Main Content Area */
+        main { margin-top: 5rem; min-height: 80vh; padding: 2rem 0; }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            cursor: pointer;
+        }
+        .hero img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: transform 0.7s ease;
+        }
+        .hero:hover img { transform: scale(1.03); }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 3rem;
+            color: white;
+            max-width: 800px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .hero-title { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .card-img-wrapper { overflow: hidden; height: 200px; position: relative; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .card:hover .card-img-wrapper img { transform: scale(1.05); }
+        .card-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .card-title { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .card-excerpt { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+        
+        /* Section Headers */
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;
+        }
+        .section-title { font-size: 1.5rem; border-bottom: 3px solid var(--accent-primary); padding-bottom: 0.5rem; margin-bottom: -10px; display: inline-block; }
+
+        /* Article View */
+        .article-view { max-width: 800px; margin: 0 auto; padding-top: 2rem; display: none; }
+        .article-header { margin-bottom: 2rem; text-align: center; }
+        .article-title { font-size: 2.5rem; margin-bottom: 1rem; font-family: var(--font-serif); }
+        .article-subtitle { font-size: 1.25rem; color: var(--text-secondary); font-weight: 300; margin-bottom: 1.5rem; }
+        .article-meta-large { display: flex; justify-content: center; gap: 2rem; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+        .article-hero { width: 100%; height: 450px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 3rem; }
+        .article-body { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.8; color: var(--text-primary); margin-bottom: 4rem; }
+        .article-body p { margin-bottom: 1.5rem; }
+        .article-body h2 { font-family: var(--font-sans); margin-top: 2.5rem; margin-bottom: 1rem; }
+        
+        /* Progress Bar */
+        .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1002; background: transparent; }
+        .progress-bar { height: 100%; background: var(--accent-primary); width: 0%; transition: width 0.1s; }
+
+        /* Tools (Share, Bookmark) */
+        .article-tools { display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; padding: 1rem 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+
+        /* Footer */
+        .footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 4rem 0 2rem; margin-top: 4rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .footer-links li { margin-bottom: 0.75rem; color: var(--text-secondary); cursor: pointer; transition: var(--transition); }
+        .footer-links li:hover { color: var(--accent-primary); }
+        .newsletter-form { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .newsletter-form input { padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); flex-grow: 1; }
+        .btn { padding: 0.75rem 1.5rem; background: var(--accent-primary); color: white; border-radius: var(--radius-md); font-weight: 600; transition: var(--transition); }
+        .btn:hover { background: var(--accent-hover); }
+
+        /* Toast Notifications */
+        #toast {
+            position: fixed; bottom: 20px; right: 20px;
+            background: var(--text-primary); color: var(--bg-primary);
+            padding: 1rem 1.5rem; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(100px); opacity: 0;
+            transition: var(--transition); z-index: 9999;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2rem; }
+            .hero { min-height: 400px; }
+            .article-title { font-size: 2rem; }
+            .search-input { width: 200px; }
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        .back-btn { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; font-weight: 600; cursor: pointer; color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="container nav-content">
+            <div class="logo" onclick="navigate('home')">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-gradient">Axiom Science</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" onclick="navigate('home')" data-i18n="nav_home">Home</a>
+                <a href="#" onclick="navigate('category', 'Space')" data-i18n="nav_space">Space</a>
+                <a href="#" onclick="navigate('category', 'Physics')" data-i18n="nav_physics">Physics</a>
+                <a href="#" onclick="navigate('category', 'Biology')" data-i18n="nav_biology">Biology</a>
+                <a href="#" onclick="navigate('category', 'Tech')" data-i18n="nav_tech">Technology</a>
+                <a href="#" onclick="navigate('about')" data-i18n="nav_about">About</a>
+            </div>
+
+            <div class="nav-tools">
+                <div class="search-container" id="searchContainer">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search articles..." data-i18n-ph="search_ph">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="navigate('bookmarks')" aria-label="Bookmarks">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+                    <svg id="themeIcon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+                <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">中</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="view-home"></div>
+        <div id="view-article" class="article-view"></div>
+        <div id="view-category"></div>
+        <div id="view-bookmarks"></div>
+        <div id="view-about"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo mb-8">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Axiom Science</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-i18n="footer_desc">Empowering the world with scientific truth and discovery.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_explore">Explore</h4>
+                    <ul class="footer-links">
+                        <li onclick="navigate('category', 'Space')" data-i18n="nav_space">Space</li>
+                        <li onclick="navigate('category', 'Physics')" data-i18n="nav_physics">Physics</li>
+                        <li onclick="navigate('category', 'Biology')" data-i18n="nav_biology">Biology</li>
+                        <li onclick="navigate('category', 'Tech')" data-i18n="nav_tech">Technology</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_company">Company</h4>
+                    <ul class="footer-links">
+                        <li onclick="navigate('about')" data-i18n="nav_about">About Us</li>
+                        <li data-i18n="nav_ethics">Editorial Ethics</li>
+                        <li data-i18n="nav_contact">Contact</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_newsletter">Newsletter</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);" data-i18n="newsletter_desc">Get weekly science breakdowns.</p>
+                    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                        <input type="email" placeholder="Email address" required id="newsletterEmail">
+                        <button type="submit" class="btn" data-i18n="btn_subscribe">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                &copy; 2026 Axiom Science Magazine. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast">Message</div>
+
+    <script>
+        /* --- MOCK DATA (JSON) --- */
+        const articles = [
+            {
+                id: "1",
+                category: "Space",
+                date: "2026-06-29",
+                readTime: 8,
+                image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80",
+                author: "Dr. Elena Rostova",
+                tags: ["Exoplanets", "James Webb", "Astronomy"],
+                trending: true,
+                title: {
+                    en: "James Webb Telescope Detects Biosignatures in Trappist-1 System",
+                    zh: "詹姆斯·韦伯望远镜在Trappist-1系统中探测到生物特征"
+                },
+                subtitle: {
+                    en: "New spectral data suggests the presence of dimethyl sulfide, a compound exclusively produced by life on Earth, in the atmosphere of TRAPPIST-1e.",
+                    zh: "新的光谱数据表明，TRAPPIST-1e的大气中存在二甲基硫醚，这是一种地球上仅由生命产生的化合物。"
+                },
+                content: {
+                    en: "<p>In a watershed moment for astrobiology, the James Webb Space Telescope (JWST) has returned compelling evidence of complex organic molecules in the atmosphere of TRAPPIST-1e, an Earth-sized exoplanet situated 40 light-years away in the constellation Aquarius.</p><h2>The Spectral Signature</h2><p>Using the Near-Infrared Spectrograph (NIRSpec), the international research team identified robust absorption lines corresponding to Dimethyl Sulfide (DMS) and methane. On Earth, DMS is produced almost exclusively by marine phytoplankton.</p><p>\"This is not a definitive proof of life,\" cautions Dr. Elena Rostova, lead author of the preprint submitted to <em>Nature</em>. \"However, it is the strongest biosignature candidate we have detected outside our solar system to date.\"</p><h2>Atmospheric Context</h2><p>The discovery is bolstered by the simultaneous detection of carbon dioxide and a lack of abundant carbon monoxide, a disequilibrium state that typically requires constant replenishment by biological or extreme geological processes.</p>",
+                    zh: "<p>在天体生物学的分水岭时刻，詹姆斯·韦伯太空望远镜（JWST）带回了令人信服的证据，证明位于水瓶座40光年外的地球大小的系外行星TRAPPIST-1e的大气中存在复杂的有机分子。</p><h2>光谱特征</h2><p>利用近红外光谱仪（NIRSpec），国际研究团队确定了与二甲基硫醚（DMS）和甲烷相对应的强吸收线。在地球上，DMS几乎完全由海洋浮游植物产生。</p><p>“这并不是生命的决定性证据，”提交给《自然》杂志的预印本的主要作者Elena Rostova博士警告说。“然而，这是迄今为止我们在太阳系外探测到的最强烈的生物特征候选者。”</p>"
+                }
+            },
+            {
+                id: "2",
+                category: "Biology",
+                date: "2026-06-28",
+                readTime: 6,
+                image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80",
+                author: "Marcus Vance",
+                tags: ["Genetics", "CRISPR", "Medicine"],
+                trending: true,
+                title: {
+                    en: "Next-Gen CRISPR Reverses Age-Related Macular Degeneration in Trials",
+                    zh: "下一代CRISPR在试验中逆转年龄相关性黄斑变性"
+                },
+                subtitle: {
+                    en: "A novel base-editing technique has successfully restored vision in early human trials, marking a milestone for in vivo gene therapy.",
+                    zh: "一种新型基础编辑技术在早期人类试验中成功恢复了视力，标志着体内基因治疗的里程碑。"
+                },
+                content: {
+                    en: "<p>A revolutionary iteration of CRISPR-Cas9, utilizing highly precise base editors, has demonstrated remarkable success in phase II clinical trials targeting Age-Related Macular Degeneration (AMD). By correcting a specific single-nucleotide polymorphism (SNP) directly within the photoreceptor cells, scientists have halted and, in some cases, reversed vision loss.</p><h2>The Mechanism</h2><p>Unlike traditional CRISPR which creates double-strand DNA breaks, the new base editor chemically converts an A-T base pair to a G-C base pair without severing the DNA helix. This eliminates the risk of unintended off-target indels (insertions or deletions) that have historically plagued gene therapies.</p>",
+                    zh: "<p>利用高精度碱基编辑器的CRISPR-Cas9的革命性迭代，在针对年龄相关性黄斑变性（AMD）的II期临床试验中取得了显著成功。通过直接在光感受器细胞内纠正特定的单核苷酸多态性（SNP），科学家们已经停止了视力丧失，在某些情况下甚至逆转了视力丧失。</p><h2>机制</h2><p>与产生双链DNA断裂的传统CRISPR不同，新的碱基编辑器在不切断DNA螺旋的情况下，通过化学方法将A-T碱基对转换为G-C碱基对。</p>"
+                }
+            },
+            {
+                id: "3",
+                category: "Physics",
+                date: "2026-06-25",
+                readTime: 5,
+                image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80",
+                author: "Dr. Chen Wei",
+                tags: ["Quantum", "Computing", "Superconductors"],
+                trending: false,
+                title: {
+                    en: "Room-Temperature Superconducting Qubits Maintained for 100ms",
+                    zh: "室温超导量子比特维持100毫秒"
+                },
+                subtitle: {
+                    en: "A newly synthesized hydromagnetic compound allows quantum coherence at 285K, drastically reducing cooling requirements for quantum computers.",
+                    zh: "一种新合成的流体磁性化合物允许在285K下实现量子相干性，大大降低了量子计算机的冷却要求。"
+                },
+                content: {
+                    en: "<p>Quantum computing has long been shackled by the need for near-absolute-zero temperatures. Today, researchers announced stable coherence of a logical qubit for 100 milliseconds at 285 Kelvin (12°C or 53°F).</p><h2>The Material Breakthrough</h2><p>The core of this breakthrough is a nitrogen-doped lutetium hydride matrix under moderate pressure (1.2 GPa). When utilized in a transmon qubit architecture, the material demonstrates zero electrical resistance and expels magnetic fields, characteristic of the Meissner effect, allowing the quantum state to survive thermal noise.</p>",
+                    zh: "<p>量子计算长期以来一直受到接近绝对零度温度需求的束缚。今天，研究人员宣布，逻辑量子比特在285开尔文（12°C或53°F）下稳定相干100毫秒。</p><h2>材料突破</h2><p>这一突破的核心是中等压力（1.2 GPa）下的氮掺杂氢化镥基质。当用于transmon量子比特架构时，该材料表现出零电阻并排出磁场（迈斯纳效应的特征），从而允许量子态在热噪声中存活。</p>"
+                }
+            },
+            {
+                id: "4",
+                category: "Tech",
+                date: "2026-06-20",
+                readTime: 7,
+                image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80",
+                author: "Sarah Jenkins",
+                tags: ["AI", "Robotics", "Engineering"],
+                trending: true,
+                title: {
+                    en: "Autonomous Swarm Robots Construct Lunar Habitat Prototype",
+                    zh: "自主群体机器人构建月球栖息地原型"
+                },
+                subtitle: {
+                    en: "In a desert simulation, 50 AI-driven drones successfully 3D printed a structurally viable dome using only native regolith simulants.",
+                    zh: "在沙漠模拟中，50架人工智能驱动的无人机仅使用原生风化层模拟物，成功3D打印了一个结构上可行的圆顶。"
+                },
+                content: {
+                    en: "<p>Preparing for the Artemis missions, engineering teams have deployed a swarm of autonomous robotic builders. Operating without central command, the robots used local algorithms mimicking termite behavior to construct a radiation-shielded habitat.</p>",
+                    zh: "<p>为准备阿尔忒弥斯任务，工程团队部署了一群自主机器人建造者。这些机器人在没有中央指挥的情况下运行，使用模仿白蚁行为的局部算法来构建辐射屏蔽栖息地。</p>"
+                }
+            }
+        ];
+
+        /* --- TRANSLATIONS --- */
+        const i18n = {
+            en: {
+                nav_home: "Home", nav_space: "Space", nav_physics: "Physics", nav_biology: "Biology", nav_tech: "Technology", nav_about: "About",
+                search_ph: "Search articles...",
+                latest_news: "Breaking Science", trending: "Trending Discoveries",
+                read_more: "Read Article", read_time: "min read",
+                by: "By", back: "Back to Home",
+                footer_desc: "Empowering the world with scientific truth and discovery.",
+                footer_explore: "Explore", footer_company: "Company", footer_newsletter: "Newsletter",
+                nav_ethics: "Editorial Ethics", nav_contact: "Contact", newsletter_desc: "Get weekly science breakdowns.",
+                btn_subscribe: "Join",
+                bookmark_add: "Bookmark added", bookmark_rem: "Bookmark removed",
+                bookmarks_title: "Your Bookmarks", no_bookmarks: "No bookmarks yet.",
+                about_title: "Our Mission",
+                about_text: "Axiom Science is an independent editorial organization dedicated to accurate, transparent, and accessible scientific reporting. Our rigorous fact-checking and peer-review analysis ensures that we bridge the gap between academic research and public understanding."
+            },
+            zh: {
+                nav_home: "首页", nav_space: "太空", nav_physics: "物理", nav_biology: "生物", nav_tech: "技术", nav_about: "关于",
+                search_ph: "搜索文章...",
+                latest_news: "最新科学", trending: "热门发现",
+                read_more: "阅读文章", read_time: "分钟阅读",
+                by: "作者", back: "返回首页",
+                footer_desc: "用科学真相和发现赋予世界力量。",
+                footer_explore: "探索", footer_company: "公司", footer_newsletter: "新闻通讯",
+                nav_ethics: "编辑伦理", nav_contact: "联系我们", newsletter_desc: "获取每周科学分析。",
+                btn_subscribe: "加入",
+                bookmark_add: "已加入书签", bookmark_rem: "已移除书签",
+                bookmarks_title: "您的书签", no_bookmarks: "暂无书签。",
+                about_title: "我们的使命",
+                about_text: "Axiom Science是一家独立的编辑组织，致力于准确、透明和通俗易懂的科学报道。我们严格的事实核查和同行评审分析确保我们弥合了学术研究与公众理解之间的差距。"
+            }
+        };
+
+        /* --- STATE MANAGEMENT --- */
+        const state = {
+            lang: localStorage.getItem('axiom_lang') || 'en',
+            theme: localStorage.getItem('axiom_theme') || 'light',
+            bookmarks: JSON.parse(localStorage.getItem('axiom_bookmarks') || '[]'),
+            history: JSON.parse(localStorage.getItem('axiom_history') || '[]'),
+            currentView: 'home'
+        };
+
+        /* --- CORE LOGIC --- */
+        function init() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            updateThemeIcon();
+            updateLangButton();
+            translateUI();
+            
+            // Handle URL hash for basic routing
+            const hash = window.location.hash.substring(1);
+            if (hash.startsWith('article/')) {
+                navigate('article', hash.split('/')[1]);
+            } else if (hash) {
+                navigate(hash);
+            } else {
+                navigate('home');
+            }
+
+            // Search listener
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                handleSearch(e.target.value);
+            });
+            
+            // Scroll progress
+            window.addEventListener('scroll', updateProgress);
+        }
+
+        function saveState() {
+            localStorage.setItem('axiom_lang', state.lang);
+            localStorage.setItem('axiom_theme', state.theme);
+            localStorage.setItem('axiom_bookmarks', JSON.stringify(state.bookmarks));
+            localStorage.setItem('axiom_history', JSON.stringify(state.history));
+        }
+
+        function showToast(msgKey) {
+            const toast = document.getElementById('toast');
+            // Check if msgKey is a translation key, otherwise use raw text
+            toast.innerText = i18n[state.lang][msgKey] || msgKey;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        /* --- THEME & LANGUAGE --- */
+        function toggleTheme() {
+            state.theme = state.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', state.theme);
+            updateThemeIcon();
+            saveState();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('themeIcon');
+            if (state.theme === 'dark') {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+            }
+        }
+
+        function toggleLanguage() {
+            state.lang = state.lang === 'en' ? 'zh' : 'en';
+            updateLangButton();
+            translateUI();
+            saveState();
+            // Re-render current view to apply language changes to dynamic content
+            navigate(state.currentView, state.currentParam, true);
+        }
+
+        function updateLangButton() {
+            const btn = document.getElementById('langBtn');
+            btn.innerText = state.lang === 'en' ? '中' : 'EN';
+        }
+
+        function translateUI() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[state.lang][key]) el.innerText = i18n[state.lang][key];
+            });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (i18n[state.lang][key]) el.placeholder = i18n[state.lang][key];
+            });
+        }
+        
+        function t(key) {
+            return i18n[state.lang][key] || key;
+        }
+
+        /* --- ROUTING & RENDERING --- */
+        const views = ['home', 'article', 'category', 'bookmarks', 'about'];
+        
+        function navigate(view, param = null, force = false) {
+            if (!force && state.currentView === view && state.currentParam === param) return;
+            
+            // Hide all views
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.style.display = 'none';
+            });
+            
+            window.scrollTo(0, 0);
+            state.currentView = view;
+            state.currentParam = param;
+            
+            const viewEl = document.getElementById(`view-${view}`);
+            if(viewEl) viewEl.style.display = 'block';
+
+            if (view === 'home') renderHome();
+            else if (view === 'article') renderArticle(param);
+            else if (view === 'category') renderCategory(param);
+            else if (view === 'bookmarks') renderBookmarks();
+            else if (view === 'about') renderAbout();
+
+            // Update URL hash
+            if (view === 'article') window.location.hash = `article/${param}`;
+            else if (view === 'home') window.location.hash = '';
+            else window.location.hash = view + (param ? `/${param}` : '');
+            
+            document.getElementById('progressBar').style.width = '0%';
+        }
+
+        /* --- RENDER HOME --- */
+        function renderHome() {
+            const container = document.getElementById('view-home');
+            const heroArticle = articles[0]; // Assuming first is breaking
+            const trendingArticles = articles.filter(a => a.trending).slice(0, 3);
+            
+            let html = `
+                <div class="fade-in">
+                    <div class="section-header">
+                        <h2 class="section-title" data-i18n="latest_news">${t('latest_news')}</h2>
+                    </div>
+                    <div class="hero" onclick="navigate('article', '${heroArticle.id}')">
+                        <img src="${heroArticle.image}" alt="${heroArticle.title[state.lang]}" loading="lazy">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="tag">${heroArticle.category}</span>
+                            <h1 class="hero-title">${heroArticle.title[state.lang]}</h1>
+                            <p>${heroArticle.subtitle[state.lang]}</p>
+                            <div class="mt-8" style="font-weight:600;">${t('read_more')} →</div>
+                        </div>
+                    </div>
+
+                    <div class="section-header mt-8">
+                        <h2 class="section-title" data-i18n="trending">${t('trending')}</h2>
+                    </div>
+                    <div class="card-grid">
+                        ${trendingArticles.map(a => generateCardHTML(a)).join('')}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        /* --- RENDER ARTICLE --- */
+        function renderArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) { navigate('home'); return; }
+            
+            // Add to history
+            if (!state.history.includes(id)) {
+                state.history.unshift(id);
+                if (state.history.length > 20) state.history.pop();
+                saveState();
+            }
+
+            const container = document.getElementById('view-article');
+            const isBookmarked = state.bookmarks.includes(id);
+            
+            let html = `
+                <div class="fade-in">
+                    <div class="back-btn" onclick="navigate('home')">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        ${t('back')}
+                    </div>
+                    
+                    <div class="article-header">
+                        <span class="tag">${article.category}</span>
+                        <h1 class="article-title">${article.title[state.lang]}</h1>
+                        <h3 class="article-subtitle">${article.subtitle[state.lang]}</h3>
+                        <div class="article-meta-large">
+                            <span>${t('by')} ${article.author}</span>
+                            <span>${article.date}</span>
+                            <span>${article.readTime} ${t('read_time')}</span>
+                        </div>
+                    </div>
+                    
+                    <img src="${article.image}" class="article-hero" alt="${article.title[state.lang]}">
+                    
+                    <div class="article-tools">
+                        <button class="icon-btn" onclick="toggleBookmark('${id}')" title="Bookmark">
+                            <svg id="bm-icon-${id}" width="20" height="20" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+                        <button class="icon-btn" onclick="shareArticle('${id}')" title="Share">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="article-body">
+                        ${article.content[state.lang]}
+                    </div>
+                    
+                    <div class="mt-8" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        ${article.tags.map(tag => `<span style="background:var(--bg-tertiary); padding:0.25rem 0.75rem; border-radius:20px; font-size:0.85rem;">#${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        /* --- RENDER CATEGORY --- */
+        function renderCategory(catName) {
+            const container = document.getElementById('view-category');
+            const catArticles = articles.filter(a => a.category === catName);
+            
+            let html = `
+                <div class="fade-in">
+                    <div class="section-header">
+                        <h2 class="section-title">${t('nav_' + catName.toLowerCase()) || catName}</h2>
+                    </div>
+                    <div class="card-grid">
+                        ${catArticles.map(a => generateCardHTML(a)).join('')}
+                        ${catArticles.length === 0 ? '<p>No articles found in this category.</p>' : ''}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        /* --- RENDER BOOKMARKS --- */
+        function renderBookmarks() {
+            const container = document.getElementById('view-bookmarks');
+            const bArticles = state.bookmarks.map(id => articles.find(a => a.id === id)).filter(Boolean);
+            
+            let html = `
+                <div class="fade-in">
+                    <div class="section-header">
+                        <h2 class="section-title" data-i18n="bookmarks_title">${t('bookmarks_title')}</h2>
+                    </div>
+                    <div class="card-grid">
+                        ${bArticles.map(a => generateCardHTML(a)).join('')}
+                        ${bArticles.length === 0 ? `<p data-i18n="no_bookmarks">${t('no_bookmarks')}</p>` : ''}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+        
+        /* --- RENDER ABOUT --- */
+        function renderAbout() {
+            const container = document.getElementById('view-about');
+            container.innerHTML = `
+                <div class="fade-in" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 4rem 0;">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;fill:var(--accent-primary);margin:0 auto 2rem;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <h1 style="font-size:3rem;margin-bottom:1rem;" data-i18n="about_title">${t('about_title')}</h1>
+                    <p style="font-size:1.25rem;color:var(--text-secondary);line-height:1.8;" data-i18n="about_text">${t('about_text')}</p>
+                </div>
+            `;
+        }
+
+        /* --- UTILS & COMPONENTS --- */
+        function generateCardHTML(article) {
+            return `
+                <article class="card" onclick="navigate('article', '${article.id}')">
+                    <div class="card-img-wrapper">
+                        <img src="${article.image}" alt="${article.title[state.lang]}" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span style="color:var(--accent-primary);font-weight:600;">${article.category}</span>
+                            <span>${article.readTime} ${t('read_time')}</span>
+                        </div>
+                        <h3 class="card-title">${article.title[state.lang]}</h3>
+                        <p class="card-excerpt">${article.subtitle[state.lang].substring(0, 100)}...</p>
+                        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:auto;">
+                            ${article.date} &bull; ${article.author}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function toggleBookmark(id) {
+            const idx = state.bookmarks.indexOf(id);
+            if (idx === -1) {
+                state.bookmarks.push(id);
+                showToast('bookmark_add');
+            } else {
+                state.bookmarks.splice(idx, 1);
+                showToast('bookmark_rem');
+            }
+            saveState();
+            
+            // Update icon if in article view
+            const icon = document.getElementById(`bm-icon-${id}`);
+            if (icon) {
+                icon.setAttribute('fill', idx === -1 ? 'currentColor' : 'none');
+            }
+        }
+
+        function shareArticle(id) {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({ title: 'Axiom Science', url: url });
+            } else {
+                navigator.clipboard.writeText(url);
+                showToast('Link copied to clipboard!');
+            }
+        }
+
+        function updateProgress() {
+            if (state.currentView !== 'article') return;
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            if(email) {
+                showToast('Successfully subscribed!');
+                document.getElementById('newsletterEmail').value = '';
+            }
+        }
+
+        /* --- SEARCH LOGIC --- */
+        function toggleSearch() {
+            const container = document.getElementById('searchContainer');
+            container.classList.toggle('active');
+            if(container.classList.contains('active')) {
+                document.getElementById('searchInput').focus();
+            } else {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+        }
+
+        function handleSearch(query) {
+            const resultsContainer = document.getElementById('searchResults');
+            if (query.length < 2) {
+                resultsContainer.style.display = 'none';
+                return;
+            }
+            
+            const lowerQ = query.toLowerCase();
+            const results = articles.filter(a => 
+                a.title[state.lang].toLowerCase().includes(lowerQ) ||
+                a.category.toLowerCase().includes(lowerQ) ||
+                a.tags.some(t => t.toLowerCase().includes(lowerQ))
+            );
+
+            if (results.length > 0) {
+                resultsContainer.innerHTML = results.map(a => `
+                    <div class="search-result-item" onclick="navigate('article', '${a.id}'); toggleSearch();">
+                        <div style="font-size:0.8rem;color:var(--accent-primary);">${a.category}</div>
+                        <div style="font-weight:600;">${a.title[state.lang]}</div>
+                    </div>
+                `).join('');
+                resultsContainer.style.display = 'block';
+            } else {
+                resultsContainer.innerHTML = `<div class="search-result-item" style="color:var(--text-muted)">No results found.</div>`;
+                resultsContainer.style.display = 'block';
+            }
+        }
+
+        // Close search on outside click
+        document.addEventListener('click', function(event) {
+            const searchContainer = document.getElementById('searchContainer');
+            const searchIcon = document.querySelector('.icon-btn[aria-label="Search"]');
+            if (searchContainer.classList.contains('active') && !searchContainer.contains(event.target) && !searchIcon.contains(event.target)) {
+                searchContainer.classList.remove('active');
+            }
+        });
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', init);
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash.startsWith('article/')) navigate('article', hash.split('/')[1]);
+            else if (hash) navigate(hash);
+            else navigate('home');
+        });
+
+    </script>
+</body>
+</html>
+
+```
